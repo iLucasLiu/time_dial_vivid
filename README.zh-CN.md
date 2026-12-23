@@ -70,3 +70,5 @@ CircularTimeDial.range(
 | `onFeedback` | 覆盖 Android 和 iOS 默认触感，也可传入空操作关闭。 |
 
 [真机专注表盘截图](doc/screenshots/android-focus.webp) · [实现细节](doc/implementation.md) · [开发与发布](doc/publishing.md)
+
+组件采用 [MIT 许可](LICENSE)。示例字体保留 [OFL 许可](example/assets/fonts/OFL-NotoSansSC.txt)。

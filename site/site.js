@@ -1,59 +1,77 @@
 const recording = document.querySelector('#demo-video');
 const chapters = [...document.querySelectorAll('[data-video-start]')];
-if (recording) {
-  document.querySelector('#watch').addEventListener('click', () => {
+const togglePreview = document.querySelector('#toggle-preview');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+// 静音循环沿用实机原画；启用减少动态时等待用户主动播放。
+function syncMotionPreference() {
+  if (reducedMotion.matches) recording.pause();
+  else recording.play().catch(() => {});
+}
+
+function syncPlaybackButton() {
+  togglePreview.textContent = recording.paused ? '播放' : '暂停';
+  togglePreview.setAttribute('aria-label', recording.paused ? '播放实机演示' : '暂停实机演示');
+}
+
+togglePreview.hidden = false;
+togglePreview.addEventListener('click', () => {
+  if (recording.paused) recording.play().catch(() => {});
+  else recording.pause();
+});
+recording.addEventListener('play', syncPlaybackButton);
+recording.addEventListener('pause', syncPlaybackButton);
+syncPlaybackButton();
+syncMotionPreference();
+reducedMotion.addEventListener('change', syncMotionPreference);
+
+document.querySelector('#watch').addEventListener('click', () => {
+  recording.play().catch(() => {});
+});
+for (const chapter of chapters) {
+  chapter.hidden = false;
+  chapter.addEventListener('click', () => {
+    recording.currentTime = Number(chapter.dataset.videoStart);
     recording.play().catch(() => {});
-  });
-  for (const chapter of chapters) {
-    chapter.hidden = false;
-    chapter.addEventListener('click', () => {
-      recording.currentTime = Number(chapter.dataset.videoStart);
-      recording.play().catch(() => {});
-    });
-  }
-  // 播放与拖动进度条时同步章节高亮。
-  recording.addEventListener('timeupdate', () => {
-    for (const [index, chapter] of chapters.entries()) {
-      const next = chapters[index + 1];
-      const active = recording.currentTime >= Number(chapter.dataset.videoStart) &&
-        (!next || recording.currentTime < Number(next.dataset.videoStart));
-      chapter.setAttribute('aria-pressed', String(active));
-    }
   });
 }
 
+// 章节高亮随播放位置与循环同步。
+recording.addEventListener('timeupdate', () => {
+  for (const [index, chapter] of chapters.entries()) {
+    const next = chapters[index + 1];
+    const active = recording.currentTime >= Number(chapter.dataset.videoStart) &&
+      (!next || recording.currentTime < Number(next.dataset.videoStart));
+    chapter.setAttribute('aria-pressed', String(active));
+  }
+});
+
 const tryDemo = document.querySelector('#try-demo');
-if (tryDemo) {
-  const stage = document.querySelector('#demo-stage');
-  const status = document.querySelector('#demo-status');
-  let frame;
+const stage = document.querySelector('#demo-stage');
+const demoStatus = document.querySelector('#demo-status');
+tryDemo.hidden = false;
+let dialFrame;
 
-  function revealDemo() {
-    frame.scrollIntoView({ block: 'center' });
-    frame.focus({ preventScroll: true });
-  }
-
-  // 保留链接作为无脚本和新标签打开的入口，普通点击才在本页加载。
-  function openDemo(event) {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    if (frame) {
-      revealDemo();
-      return;
-    }
-
-    frame = document.createElement('iframe');
-    frame.title = '可拖动的 Flutter 圆形时间表盘';
-    frame.src = tryDemo.href;
-    status.textContent = '正在加载表盘演示。';
-    frame.addEventListener('load', () => {
-      status.textContent = '表盘演示已打开。';
+// 将真实 Flutter 表盘放在原位置，保留页面与上下文。
+function openDial(event) {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  if (!dialFrame) {
+    dialFrame = document.createElement('iframe');
+    dialFrame.title = '可拖动的 Flutter 圆形时间表盘';
+    dialFrame.src = 'demo/?embed=1';
+    demoStatus.textContent = '正在加载表盘。';
+    dialFrame.addEventListener('load', () => {
+      demoStatus.textContent = '表盘已打开。';
     }, { once: true });
-    stage.replaceChildren(frame);
-    revealDemo();
+    stage.replaceChildren(dialFrame);
   }
+  dialFrame.scrollIntoView({ block: 'center' });
+  dialFrame.focus({ preventScroll: true });
+}
 
-  tryDemo.addEventListener('click', openDemo);
+for (const button of [tryDemo, ...document.querySelectorAll('[data-open-dial]')]) {
+  button.addEventListener('click', openDial);
 }
 
 for (const button of document.querySelectorAll('[data-copy]')) {

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Time Dial Vivid 是 Flutter 圆形时间表盘。观看 Android 真机拖动与计时，或在线试用时长和跨午夜时段。">
-  <meta name="theme-color" content="#f5f6ee">
+  <meta name="theme-color" content="#f5f6ef">
   <title>Time Dial Vivid · Flutter 圆形时间表盘</title>
   <link rel="icon" href="data:,">
   <link rel="preload" as="image" href="media/android-countdown.webp" fetchpriority="high">
@@ -17,28 +17,30 @@
     <a href="./" class="brand" lang="en"><span class="brand-mark" aria-hidden="true"></span>Time Dial <strong>Vivid</strong></a>
     <nav aria-label="页面导航">
       <a href="#demo">实机演示</a>
-      <a href="#try">在线试用</a>
+      <a href="#try" data-open-dial>在线试用</a>
       <a href="#start">快速接入</a>
+      <a href="https://github.com/iLucasLiu" data-github>GitHub <span aria-hidden="true">↗</span></a>
+      <a href="LICENSE.txt">MIT</a>
     </nav>
   </header>
   <main>
     <section class="hero wrap">
       <div class="hero-copy">
-        <p class="kicker">Flutter 组件</p>
+        <p class="kicker"><i aria-hidden="true"></i> Flutter 组件 · 预览版</p>
         <h1 id="title" tabindex="-1">圆形时间<br><span>表盘</span></h1>
-        <p class="intro">沿圆周拖动设置时长，按住把手精细调节。从专注倒计时到跨午夜的起止时段，应用使用同一套表盘。</p>
+        <p class="intro">沿圆周拖动设置时长，长按把手微调。<br>支持倒计时与跨午夜的起止时段。</p>
         <div class="actions">
           <a class="button primary" href="#demo" id="watch">观看实机 <span aria-hidden="true">↗</span></a>
-          <a class="button secondary" href="#try">在线试用</a>
+          <a class="button secondary" href="#try" data-open-dial>在线试用</a>
         </div>
-        <p class="requirements">Flutter 3.41+ <span aria-hidden="true">·</span> Dart 3.11+</p>
+        <p class="requirements">Flutter 3.41+ <span aria-hidden="true">·</span> Dart 3.11+ <span aria-hidden="true">·</span> <a href="LICENSE.txt">MIT</a></p>
       </div>
       <figure id="demo" class="showcase">
         <div class="phone">
-          <video id="demo-video" width="720" height="1024" controls muted playsinline preload="none"
+          <video id="demo-video" width="720" height="1024" muted loop playsinline preload="none"
             poster="media/android-countdown.webp" aria-label="Android 真机录屏：拖动设置时长，启动、暂停和重置倒计时">
             <source src="media/android-demo.mp4" type="video/mp4">
-            浏览器不支持视频播放，可<a href="media/android-demo.mp4">下载录屏</a>。
+            浏览器不支持播放，可查看<a href="media/android-countdown.webp">实机画面</a>。
           </video>
         </div>
         <figcaption class="video-caption">
@@ -46,6 +48,7 @@
           <div class="chapters" aria-label="录屏章节" role="group">
             <button type="button" data-video-start="0" aria-pressed="true" hidden>拖动设置</button>
             <button type="button" data-video-start="4.5" aria-pressed="false" hidden>开始与暂停</button>
+            <button type="button" id="toggle-preview" hidden>播放</button>
           </div>
         </figcaption>
       </figure>
@@ -53,7 +56,7 @@
 
     <section class="details wrap">
       <div class="section-heading">
-        <h2>看清表盘的两种状态</h2>
+        <h2>设置时长与计时进度</h2>
         <p>设置时显示刻度与把手，运行及暂停时保留剩余弧和中心读数。</p>
       </div>
       <div class="detail-grid">
@@ -72,17 +75,15 @@
 
     <section class="try-section wrap" id="try">
       <div>
-        <h2>亲手拨一圈</h2>
-        <p>试试拖动把手、开始计时，或切换到「起止时段」。可分别调整两端，也可以拖动高亮弧段一起平移。</p>
-        <div class="actions">
-          <a class="button primary" href="demo/?embed=1" id="try-demo">加载表盘 <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="demo/">打开独立示例 <span aria-hidden="true">↗</span></a>
-        </div>
+        <h2>在线试用</h2>
+        <p>拖动圆点调整时长，开始后可以暂停或重置。切换到「起止时段」时，可拖动两个把手或整段弧线。</p>
         <p class="sr-only" id="demo-status" role="status"></p>
       </div>
       <div id="demo-stage" class="demo-stage">
         <img src="media/range.webp" width="460" height="450" loading="lazy"
           alt="Flutter 示例选择了 22:00 到次日 06:30 的时段">
+        <button type="button" id="try-demo" class="button primary" hidden>亲手拨一圈 <span aria-hidden="true">↗</span></button>
+        <noscript><p>试用表盘需要启用 JavaScript。</p></noscript>
       </div>
     </section>
 
@@ -120,7 +121,10 @@ CircularTimeDial(
   </main>
   <footer class="wrap footer">
     <a href="./" class="brand" lang="en"><span class="brand-mark" aria-hidden="true"></span>Time Dial <strong>Vivid</strong></a>
-    <a href="media/android-demo.mp4" download>下载真机录屏 <span aria-hidden="true">↗</span></a>
+    <div class="footer-links">
+      <a href="https://github.com/iLucasLiu" data-github>GitHub <span aria-hidden="true">↗</span></a>
+      <a href="LICENSE.txt">MIT License</a>
+    </div>
   </footer>
 </body>
 </html>

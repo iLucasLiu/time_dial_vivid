@@ -70,3 +70,5 @@ Each endpoint must satisfy `0 <= value < revolutionSeconds`. When they coincide,
 | `onFeedback` | Override Android/iOS haptics or pass a no-op to disable them. |
 
 [Android focus dial screenshot](doc/screenshots/android-focus.webp) · [Implementation](doc/implementation.md) · [Development and publishing](doc/publishing.md)
+
+Licensed under [MIT](LICENSE). The example font retains its [OFL license](example/assets/fonts/OFL-NotoSansSC.txt).
