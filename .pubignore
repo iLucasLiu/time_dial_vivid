@@ -1,5 +1,6 @@
 # 主页在静态托管分发，实际示例与文档截图随包保留。
 /site/
+/doc/screenshots/demo.gif
 /.github/
 /tool/
 **/.dart_tool/

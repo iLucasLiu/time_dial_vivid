@@ -1,27 +1,35 @@
 # Time Dial Vivid
 
-[English](README.md) · [运行示例](example/README.md) · [预览主页](site/README.md) · [验证范围](doc/validation.md)
+[演示预览](site/README.md) · [GitHub](https://github.com/iLucasLiu/time_dial_vivid) · [English](README.md)
 
-Flutter 圆形时间表盘。拖动设置时长、显示倒计时进度，或选择可跨午夜的起止时段。需要 Flutter 3.41+ 和 Dart 3.11+。
+Flutter 圆形时间表盘，支持拖动设置时长、显示倒计时进度，以及选择可跨午夜的起止时段。
+只依赖 Flutter SDK，要求 Flutter 3.41+、Dart 3.11+。
 
-## 安装
+![Android 演示：拖动设置时长，开始并暂停倒计时](https://raw.githubusercontent.com/iLucasLiu/time_dial_vivid/main/doc/screenshots/demo.gif)
 
-本地联调时，将组件仓库与应用仓库放在同一级目录。在应用中添加依赖，并运行 `flutter pub get`。
+[时长表盘原图](doc/screenshots/android-countdown.webp) · [专注表盘原图](doc/screenshots/android-focus.webp) · [暂停状态原图](doc/screenshots/android-paused.webp)
+
+## 接入
+
+在应用的 `pubspec.yaml` 添加 GitHub 预览版本，然后执行 `flutter pub get`。
 
 ```yaml
 dependencies:
   time_dial_vivid:
-    path: ../time_dial_vivid
+    git:
+      url: https://github.com/iLucasLiu/time_dial_vivid.git
+      ref: 9dcd7eb0488d6ff10b6a058204866a2f2a5c49e3
 ```
 
-## 设置时长
+本地联调时，可将 `git` 配置替换为 `path: ../time_dial_vivid`。
 
-应用保存秒数并接收新值。下面用一小时表盘编辑 25 分钟，步长默认 1 秒。
+### 设置时长
+
+导入组件后放入有限尺寸的区域。应用保存 `seconds`，并在 `onChanged` 回调中更新时长。
 
 ```dart
 import 'package:time_dial_vivid/time_dial_vivid.dart';
 
-// 在 State 中保存 seconds = 25 * 60。
 CircularTimeDial(
   seconds: seconds,
   revolutionSeconds: Duration.secondsPerHour,
@@ -30,19 +38,16 @@ CircularTimeDial(
 )
 ```
 
-## 显示倒计时
+倒计时运行或暂停时，将 0–1 的剩余比例传给 `progress`。应用管理计时并更新圆心数字，
+传入 `progress: null` 可恢复编辑。运行期间可选传 `runningProgress` 逐帧更新圆弧，
+暂停时保留当前 `progress` 并移除回调。
 
-仍使用 `CircularTimeDial`。运行或暂停时传入 0–1 的剩余比例 `progress`，例如 `remainingSeconds / originalSeconds`，圆心数字由应用提供。重新编辑时传入 `progress: null`。
+### 选择起止时段
 
-需要逐帧更新圆弧时，在运行期间额外传入 `runningProgress`。暂停时保留当前 `progress`，移除读取回调。应用自行开始和管理计时。
-
-## 选择起止时段
-
-默认一圈 24 小时，步长一分钟。结束时刻早于开始时刻时跨午夜。通过 `onRangeChanged` 保存两端，可同时支持拖动高亮弧段平移。
+起止时刻使用秒。默认一圈 24 小时，步长一分钟。结束时刻早于开始时刻时跨午夜。
+通过 `onRangeChanged` 更新两端，并支持拖动高亮弧段整体平移。
 
 ```dart
-// 在 State 中保存 start = 22 * 3600、end = 6 * 3600 + 30 * 60，
-// 以及 fullRange = false。
 CircularTimeDial.range(
   startSeconds: start,
   endSeconds: end,
@@ -56,19 +61,25 @@ CircularTimeDial.range(
 )
 ```
 
-起止时刻范围为 `0 <= value < revolutionSeconds`。两端相同时用 `fullRange` 区分整圈和零时长。
+起止时刻均须大于等于 0、严格小于 `revolutionSeconds`。两端相同时，
+`fullRange` 区分整圈和零时长。
 
 ## 常用配置
 
-| 配置 | 用法 |
+| 参数 | 用途 |
 | --- | --- |
-| `stepSeconds` | 步长必须整除一圈。按分钟调节可设为 60。 |
+| `stepSeconds` | 调节步长，必须整除一圈。按分钟调节可设为 60。 |
 | `enableFineAdjustment` | 一圈超过 60 秒时，长按可降低拖动灵敏度。 |
-| `style`、`marks`、`maxDiameter` | 自定义配色、刻度与尺寸上限。 |
+| `style`、`marks`、`maxDiameter` | 自定义配色、刻度和尺寸上限。 |
 | `zeroControl`、`handleWrapper` | 放置档位控件和把手引导。 |
-| 把手标签、`semanticValue` | 提供本地化读屏标签与时间读法。 |
+| 把手标签、`semanticValue` | 提供本地化读屏标签和时间读法。 |
 | `onFeedback` | 覆盖 Android 和 iOS 默认触感，也可传入空操作关闭。 |
 
-[真机专注表盘截图](doc/screenshots/android-focus.webp) · [实现细节](doc/implementation.md) · [开发与发布](doc/publishing.md)
+## 测试与性能
 
-组件采用 [MIT 许可](LICENSE)。示例字体保留 [OFL 许可](example/assets/fonts/OFL-NotoSansSC.txt)。
+- [Flutter 3.41.0 和 stable](https://github.com/iLucasLiu/time_dial_vivid/actions/runs/51268132185) 的分析、4 项组件测试、3 项示例测试及 Web Release 构建均通过。
+- `runningProgress` 可独立于应用页面构建更新圆弧。浏览器与真机检查见 [验收范围](doc/validation.md)。
+
+更多内容见 [文档导航](doc/README.md)、[运行示例](example/README.md)及 [开发与发布](doc/publishing.md)。
+
+采用 [MIT 许可证](LICENSE)。示例字体保留 [OFL 许可](example/assets/fonts/OFL-NotoSansSC.txt)。

@@ -10,7 +10,7 @@
 | 组件测试 4 项 | 通过。覆盖满圈卡点、双把手、整段拖动及 Android／iOS 默认触感调用 |
 | 示例测试 3 项 | 通过。覆盖开始／暂停／重置、窄屏切换时段、英文控件与苹果绿配色 |
 | Web Release 示例与静态站点构建 | 通过 |
-| GitHub Actions 双 SDK 检查 | 已配置，待远端运行 |
+| GitHub Actions 双 SDK 检查 | [Flutter 3.41.0 和 stable 均通过](https://github.com/iLucasLiu/time_dial_vivid/actions/runs/51268132185)，覆盖分析、7 项测试及 Web 构建 |
 | 原生构建、实际触感与 Profile 测量 | 未执行 |
 
 在包目录运行 `bash tool/check.sh --site`。可以通过 `FLUTTER_BIN` 指定 SDK 或包装脚本。详见 [开发与发布](publishing.md)。
