@@ -4,9 +4,10 @@ import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
+
+import 'material_compat.dart';
 
 /// 内圈按一圈中的比例放置数字，可在数字朝圆心一侧附加图标。
 class CircularTimeDialMark {

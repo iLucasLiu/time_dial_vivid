@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:time_dial_vivid/time_dial_vivid.dart';
 import 'package:time_dial_vivid_example/main.dart';
+import 'package:time_dial_vivid_example/src/material_compat.dart';
 
 void main() {
   testWidgets('倒计时可开始、暂停及重置', (tester) async {

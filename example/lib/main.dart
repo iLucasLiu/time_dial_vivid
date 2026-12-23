@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:time_dial_vivid/time_dial_vivid.dart';
 
 import 'src/demo_language_stub.dart'
     if (dart.library.js_interop) 'src/demo_language_web.dart';
+import 'src/material_compat.dart';
 
 void main() => runApp(const TimeDialExampleApp());
 

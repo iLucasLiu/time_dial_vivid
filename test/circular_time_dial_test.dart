@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:time_dial_vivid/src/material_compat.dart';
 import 'package:time_dial_vivid/time_dial_vivid.dart';
 
 /// 测试按表盘实际大小生成沿圆周移动的指针坐标。
