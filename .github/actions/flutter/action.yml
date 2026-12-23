@@ -1,0 +1,15 @@
+name: Install Flutter
+description: Installs the selected official Flutter SDK on the runner
+inputs:
+  ref:
+    description: Flutter tag or channel branch
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        DIAL_FLUTTER_REF: ${{ inputs.ref }}
+      run: |
+        git clone --depth 1 --branch "$DIAL_FLUTTER_REF" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+        echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"

@@ -1,0 +1,19 @@
+# 主页在静态托管分发，实际示例与文档截图随包保留。
+/site/
+/.github/
+/tool/
+**/.dart_tool/
+**/build/
+**/coverage/
+**/pubspec.lock
+**/*.log
+**/.env
+**/.env.*
+**/key.properties
+**/*.jks
+**/*.keystore
+**/*.p8
+**/*.p12
+**/*.pem
+**/*.key
+**/*.mobileprovision

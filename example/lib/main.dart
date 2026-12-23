@@ -1,20 +1,39 @@
 import 'package:flutter/material.dart';
 import 'package:time_dial_vivid/time_dial_vivid.dart';
 
-void main() => runApp(
-  MaterialApp(
-    title: '圆形时间表盘',
-    theme: ThemeData(colorSchemeSeed: Colors.teal),
-    darkTheme: ThemeData(
-      colorSchemeSeed: Colors.teal,
-      brightness: Brightness.dark,
-    ),
-    home: const _DialExample(),
-  ),
-);
+void main() => runApp(const TimeDialExampleApp());
+
+/// 示例与站点使用同一套真实 Flutter 表盘。
+class TimeDialExampleApp extends StatelessWidget {
+  const TimeDialExampleApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    // 站点嵌入时已有页面标题，独立打开示例仍提供标题栏。
+    final embedded = Uri.base.queryParameters['embed'] == '1';
+    return MaterialApp(
+      title: '圆形时间表盘演示',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        fontFamily: 'TimeDialDemoSans',
+        colorSchemeSeed: const Color(0xFF087E6F),
+        scaffoldBackgroundColor: const Color(0xFFF6F8F1),
+      ),
+      darkTheme: ThemeData(
+        fontFamily: 'TimeDialDemoSans',
+        colorSchemeSeed: const Color(0xFF087E6F),
+        scaffoldBackgroundColor: const Color(0xFF142320),
+        brightness: Brightness.dark,
+      ),
+      home: _DialExample(embedded: embedded),
+    );
+  }
+}
 
 class _DialExample extends StatefulWidget {
-  const _DialExample();
+  const _DialExample({required this.embedded});
+
+  final bool embedded;
 
   @override
   State<_DialExample> createState() => _DialExampleState();
@@ -38,8 +57,13 @@ class _DialExampleState extends State<_DialExample>
     CircularTimeDialMark(.75, '18'),
   ];
 
-  late final _timer = AnimationController(vsync: this, value: 1);
-  int _seconds = 5 * _minute;
+  // 倒计时表示实际经过的时间，系统减少动效只影响表盘过渡。
+  late final _timer = AnimationController(
+    vsync: this,
+    value: 1,
+    animationBehavior: AnimationBehavior.preserve,
+  );
+  int _seconds = 25 * _minute;
   int _start = 22 * _hour;
   int _end = 6 * _hour + 30 * _minute;
   bool _showProgress = false;
@@ -71,53 +95,65 @@ class _DialExampleState extends State<_DialExample>
     return '${pad(seconds ~/ _minute)}:${pad(seconds % _minute)}';
   }
 
-  Widget _buildDuration(BuildContext context) => ListenableBuilder(
-    listenable: _timer,
-    builder: (context, _) {
-      final remaining = (_seconds * _timer.value).ceil();
-      final time = _format(remaining);
-      return Column(
-        children: [
-          CircularTimeDial(
-            seconds: _seconds,
-            revolutionSeconds: _hour,
-            center: Text(
-              time,
-              style: CircularTimeDial.timeTextStyle(context, time),
-            ),
-            marks: _durationMarks,
-            handleLabel: '时长',
-            semanticValue: _format,
-            progress: _showProgress ? _timer.value : null,
-            onChanged: _showProgress
-                ? null
-                : (value) => setState(() => _seconds = value),
-          ),
-          Wrap(
-            alignment: WrapAlignment.center,
-            spacing: 12,
+  Widget _buildDuration(BuildContext context, double maxDiameter) =>
+      ListenableBuilder(
+        listenable: _timer,
+        builder: (context, _) {
+          final remaining = (_seconds * _timer.value).ceil();
+          final time = _format(remaining);
+          return Column(
             children: [
-              FilledButton(
-                onPressed: _seconds == 0 ? null : () => setState(_toggleTimer),
-                child: Text(_timer.isAnimating ? '暂停' : '开始／继续'),
-              ),
-              TextButton(
-                onPressed: !_showProgress
+              CircularTimeDial(
+                seconds: _seconds,
+                revolutionSeconds: _hour,
+                maxDiameter: maxDiameter,
+                center: Text(
+                  time,
+                  style: CircularTimeDial.timeTextStyle(context, time),
+                ),
+                marks: _durationMarks,
+                handleLabel: '时长',
+                semanticValue: _format,
+                progress: _showProgress ? _timer.value : null,
+                onChanged: _showProgress
                     ? null
-                    : () => setState(() {
-                        _showProgress = false;
-                        _timer.value = 1;
-                      }),
-                child: const Text('重置'),
+                    : (value) => setState(() => _seconds = value),
+              ),
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 12,
+                children: [
+                  FilledButton(
+                    onPressed: _seconds == 0
+                        ? null
+                        : () => setState(_toggleTimer),
+                    child: Text(
+                      _timer.isAnimating
+                          ? '暂停'
+                          : switch (_timer.status) {
+                              AnimationStatus.dismissed => '重新开始',
+                              AnimationStatus.reverse => '继续',
+                              _ => '开始',
+                            },
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: !_showProgress
+                        ? null
+                        : () => setState(() {
+                            _showProgress = false;
+                            _timer.value = 1;
+                          }),
+                    child: const Text('重置'),
+                  ),
+                ],
               ),
             ],
-          ),
-        ],
+          );
+        },
       );
-    },
-  );
 
-  Widget _buildRange(BuildContext context) {
+  Widget _buildRange(BuildContext context, double maxDiameter) {
     final time = _format(
       _fullRange ? _day : (_end - _start) % _day,
       hours: true,
@@ -127,6 +163,7 @@ class _DialExampleState extends State<_DialExample>
         CircularTimeDial.range(
           startSeconds: _start,
           endSeconds: _end,
+          maxDiameter: maxDiameter,
           fullRange: _fullRange,
           onFullRangeChanged: (value) => setState(() => _fullRange = value),
           onRangeChanged: (value) => setState(() {
@@ -149,27 +186,39 @@ class _DialExampleState extends State<_DialExample>
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('圆形时间表盘')),
+    appBar: widget.embedded ? null : AppBar(title: const Text('圆形时间表盘演示')),
     body: SafeArea(
-      child: Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            children: [
-              SegmentedButton<bool>(
-                segments: const [
-                  ButtonSegment(value: false, label: Text('时长')),
-                  ButtonSegment(value: true, label: Text('起止时段')),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          // 窄高的网页嵌入区优先让表盘和按钮同屏，极小高度仍可纵向滚动。
+          final maxDiameter = (constraints.maxHeight - 150).clamp(
+            140.0,
+            CircularTimeDial.defaultDiameter,
+          );
+          return Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                children: [
+                  SegmentedButton<bool>(
+                    segments: const [
+                      ButtonSegment(value: false, label: Text('时长')),
+                      ButtonSegment(value: true, label: Text('起止时段')),
+                    ],
+                    selected: {_rangeMode},
+                    onSelectionChanged: (value) =>
+                        setState(() => _rangeMode = value.single),
+                  ),
+                  const SizedBox(height: 16),
+                  if (_rangeMode)
+                    _buildRange(context, maxDiameter)
+                  else
+                    _buildDuration(context, maxDiameter),
                 ],
-                selected: {_rangeMode},
-                onSelectionChanged: (value) =>
-                    setState(() => _rangeMode = value.single),
               ),
-              const SizedBox(height: 16),
-              if (_rangeMode) _buildRange(context) else _buildDuration(context),
-            ],
-          ),
-        ),
+            ),
+          );
+        },
       ),
     ),
   );
