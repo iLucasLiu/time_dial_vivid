@@ -1,6 +1,6 @@
 # Time Dial Vivid
 
-[演示预览](site/README.md) · [GitHub](https://github.com/iLucasLiu/time_dial_vivid) · [English](README.md)
+[演示预览](site/README.md) · [pub.dev](https://pub.dev/packages/time_dial_vivid) · [English](README.md)
 
 Flutter 圆形时间表盘，支持拖动设置时长、显示倒计时进度，以及选择可跨午夜的起止时段。
 只依赖 Flutter SDK，要求 Flutter 3.41+、Dart 3.11+。
@@ -11,17 +11,14 @@ Flutter 圆形时间表盘，支持拖动设置时长、显示倒计时进度，
 
 ## 接入
 
-在应用的 `pubspec.yaml` 添加 GitHub 预览版本，然后执行 `flutter pub get`。
+在应用的 `pubspec.yaml` 添加预览版本，然后执行 `flutter pub get`。
 
 ```yaml
 dependencies:
-  time_dial_vivid:
-    git:
-      url: https://github.com/iLucasLiu/time_dial_vivid.git
-      ref: 9dcd7eb0488d6ff10b6a058204866a2f2a5c49e3
+  time_dial_vivid: ^0.1.0-dev.1
 ```
 
-本地联调时，可将 `git` 配置替换为 `path: ../time_dial_vivid`。
+本地联调时，可将版本约束替换为 `path: ../time_dial_vivid`。
 
 ### 设置时长
 

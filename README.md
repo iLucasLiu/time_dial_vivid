@@ -1,6 +1,6 @@
 # Time Dial Vivid
 
-[Demo preview](site/README.md) · [GitHub](https://github.com/iLucasLiu/time_dial_vivid) · [中文](README.zh-CN.md)
+[Demo preview](site/README.md) · [pub.dev](https://pub.dev/packages/time_dial_vivid) · [中文](README.zh-CN.md)
 
 A Flutter circular time dial for editing a duration, showing countdown progress,
 and selecting a range that can cross midnight. It uses only the Flutter SDK and
@@ -12,17 +12,14 @@ requires Flutter 3.41+ and Dart 3.11+.
 
 ## Get started
 
-Add the GitHub preview to your app's `pubspec.yaml` and run `flutter pub get`:
+Add the preview release to your app's `pubspec.yaml` and run `flutter pub get`:
 
 ```yaml
 dependencies:
-  time_dial_vivid:
-    git:
-      url: https://github.com/iLucasLiu/time_dial_vivid.git
-      ref: 9dcd7eb0488d6ff10b6a058204866a2f2a5c49e3
+  time_dial_vivid: ^0.1.0-dev.1
 ```
 
-For local development, use `path: ../time_dial_vivid` in place of the `git` entry.
+For local development, use `path: ../time_dial_vivid` in place of the hosted version.
 
 ### Edit a duration
 

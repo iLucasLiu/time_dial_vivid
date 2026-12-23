@@ -1,7 +1,17 @@
 name: time_dial_vivid
 description: "Interactive circular Flutter dials for durations, countdown progress, and time ranges."
 version: 0.1.0-dev.1
-publish_to: none
+repository: https://github.com/iLucasLiu/time_dial_vivid
+issue_tracker: https://github.com/iLucasLiu/time_dial_vivid/issues
+topics:
+  - time-picker
+  - countdown
+  - widgets
+screenshots:
+  - description: A duration dial with a draggable handle and minute marks.
+    path: doc/screenshots/android-focus.webp
+  - description: A paused countdown with the remaining progress shown as an arc.
+    path: doc/screenshots/android-paused.webp
 
 environment:
   sdk: ^3.11.0

@@ -89,14 +89,13 @@
 
     <section class="quickstart wrap" id="start">
       <div>
-        <p class="kicker" data-en="Local setup">本地接入</p>
+        <p class="kicker" data-en="Preview release">预览版本</p>
         <h2 data-en="Use it in Flutter">在 Flutter 中使用</h2>
-        <p><span data-en="Add the local dependency to">在应用的</span> <code>pubspec.yaml</code> <span data-en="and run">添加本地依赖，然后运行</span> <code>flutter pub get</code><span data-en=". Save new values in the app and pass them back to the dial.">。应用在回调里保存新值，再把它传给表盘。</span></p>
+        <p><span data-en="Add the dependency to">在应用的</span> <code>pubspec.yaml</code> <span data-en="and run">添加版本依赖，然后运行</span> <code>flutter pub get</code><span data-en=". Save new values in the app and pass them back to the dial.">。应用在回调里保存新值，再把它传给表盘。</span></p>
         <figure class="code">
           <figcaption id="dependency">pubspec.yaml</figcaption>
           <pre role="region" aria-labelledby="dependency" tabindex="0"><code>dependencies:
-  time_dial_vivid:
-    path: ../time_dial_vivid</code></pre>
+  time_dial_vivid: ^0.1.0-dev.1</code></pre>
         </figure>
         <p><code>progress</code> <span data-en="takes the remaining fraction. Use">接收剩余比例，</span> <code>CircularTimeDial.range</code> <span data-en="for time ranges. See the repository README for more examples and options.">用于循环时段。完整接入代码和参数可在仓库 README 中查看。</span></p>
       </div>
