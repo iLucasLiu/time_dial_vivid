@@ -25,9 +25,4 @@ rsync -a --delete --include '*/' --include 'android-*.webp' --exclude '*' \
   "$dial_root/doc/screenshots/" "$dial_output/media/"
 cp "$dial_root/LICENSE" "$dial_output/LICENSE.txt"
 
-# Pages 构建可使用运行所在的仓库地址；本地预览先指向维护者。
-if [[ ${GITHUB_REPOSITORY:-} =~ ^[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+$ ]]; then
-  sed "s|https://github.com/iLucasLiu\" data-github|https://github.com/$GITHUB_REPOSITORY\" data-github|g" \
-    "$dial_root/site/index.html" > "$dial_output/index.html"
-fi
 printf '主页构建目录: %s\n' "$dial_output"

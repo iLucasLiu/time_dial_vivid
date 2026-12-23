@@ -22,4 +22,4 @@ python3 -m http.server 8877 --bind 127.0.0.1 --directory build/site
 - [封面和状态截图](../doc/screenshots) 由真机截图等比例裁切。
 - 复核桌面和窄屏布局、静音循环、暂停、章节定位和本页试用。对外部署由 [GitHub Pages 手动工作流](../.github/workflows/pages.yml) 完成。
 
-主页的 MIT 链接读取根目录 [LICENSE](../LICENSE)。本地预览的 GitHub 链接指向维护者，GitHub Actions 构建时使用运行所在的仓库地址。
+主页的 MIT 链接读取根目录 [LICENSE](../LICENSE)。GitHub 入口指向 [组件仓库](https://github.com/iLucasLiu/time_dial_vivid)。
