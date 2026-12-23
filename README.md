@@ -1,6 +1,6 @@
 # Time Dial Vivid
 
-[Demo preview](site/README.md) · [pub.dev](https://pub.dev/packages/time_dial_vivid) · [中文](README.zh-CN.md)
+[Live demo](https://ilucasliu.github.io/time_dial_vivid/?lang=en) · [pub.dev](https://pub.dev/packages/time_dial_vivid) · [中文](README.zh-CN.md)
 
 A Flutter circular time dial for editing a duration, showing countdown progress,
 and selecting a range that can cross midnight. It uses only the Flutter SDK and

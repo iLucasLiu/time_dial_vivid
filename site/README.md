@@ -1,5 +1,7 @@
 # 主页维护
 
+[在线主页](https://ilucasliu.github.io/time_dial_vivid/) · [源码仓库](https://github.com/iLucasLiu/time_dial_vivid)
+
 首屏以正视的手机画面静音循环播放 Android 真机录屏。系统开启减少动态效果时先显示封面，可手动播放。在线试用区直接显示 Flutter 表盘，滚动接近试用区时由浏览器加载。
 
 两个语言入口会更新网页与嵌入表盘的标签，保留已设置的时长、起止时段和计时状态。可用 `?lang=en` 或 `?lang=zh-CN` 分享对应语言。
