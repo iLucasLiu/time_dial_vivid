@@ -15,7 +15,7 @@ Flutter 圆形时间表盘，支持拖动设置时长、显示倒计时进度，
 
 ```yaml
 dependencies:
-  time_dial_vivid: ^0.1.0-dev.1
+  time_dial_vivid: ^0.1.0-dev.2
 ```
 
 本地联调时，可将版本约束替换为 `path: ../time_dial_vivid`。
