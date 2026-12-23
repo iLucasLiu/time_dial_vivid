@@ -3,114 +3,117 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Time Dial Vivid 是 Flutter 圆形时间表盘。观看 Android 真机拖动与计时，或在线试用时长和跨午夜时段。">
+  <meta name="description" content="Flutter 圆形时间表盘，支持拖动设置时长、倒计时和跨午夜时段。" data-en-content="An interactive circular Flutter dial for durations, countdowns, and time ranges that cross midnight.">
   <meta name="theme-color" content="#f5f6ef">
-  <title>Time Dial Vivid · Flutter 圆形时间表盘</title>
+  <title data-en="Time Dial Vivid · Circular Flutter time dial">Time Dial Vivid · Flutter 圆形时间表盘</title>
   <link rel="icon" href="data:,">
   <link rel="preload" as="image" href="media/android-countdown.webp" fetchpriority="high">
   <link rel="stylesheet" href="styles.css">
+  <script src="language.js" defer></script>
   <script src="site.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#title">跳到主要内容</a>
-  <header class="topbar wrap">
-    <a href="./" class="brand" lang="en"><span class="brand-mark" aria-hidden="true"></span>Time Dial <strong>Vivid</strong></a>
-    <nav aria-label="页面导航">
-      <a href="#demo">实机演示</a>
-      <a href="#try" data-open-dial>在线试用</a>
-      <a href="#start">快速接入</a>
+  <a class="skip-link" href="#title" data-en="Skip to main content">跳到主要内容</a>
+  <header class="topbar wrap" id="top">
+    <a href="#top" class="brand" lang="en"><span class="brand-mark" aria-hidden="true"></span>Time Dial <strong>Vivid</strong></a>
+    <nav aria-label="页面导航" data-en-aria-label="Page navigation">
+      <a href="#demo" data-en="Demo">演示</a>
+      <a href="#try" data-open-dial data-en="Try it">在线试用</a>
+      <a href="#start" data-en="Get started">快速接入</a>
       <a href="https://github.com/iLucasLiu" data-github>GitHub <span aria-hidden="true">↗</span></a>
       <a href="LICENSE.txt">MIT</a>
+      <div class="language" role="group" aria-label="页面语言" data-en-aria-label="Page language" hidden>
+        <button type="button" lang="zh-CN" data-site-lang="zh-CN">中文</button>
+        <button type="button" lang="en" data-site-lang="en">EN</button>
+      </div>
     </nav>
   </header>
   <main>
     <section class="hero wrap">
       <div class="hero-copy">
-        <p class="kicker"><i aria-hidden="true"></i> Flutter 组件 · 预览版</p>
-        <h1 id="title" tabindex="-1">圆形时间<br><span>表盘</span></h1>
-        <p class="intro">沿圆周拖动设置时长，长按把手微调。<br>支持倒计时与跨午夜的起止时段。</p>
+        <p class="kicker"><i aria-hidden="true"></i><span data-en="Flutter component · Preview">Flutter 组件 · 预览版</span></p>
+        <h1 id="title" tabindex="-1"><span class="headline-line" data-en="Circular">圆形时间</span><br><span data-en="time dial">表盘</span></h1>
+        <p class="intro"><span data-en="Drag to set a duration. Hold for fine adjustment.">沿圆周拖动设置时长，长按把手微调。</span><br><span data-en="For countdowns and ranges that cross midnight.">支持倒计时与跨午夜的起止时段。</span></p>
         <div class="actions">
-          <a class="button primary" href="#demo" id="watch">观看实机 <span aria-hidden="true">↗</span></a>
-          <a class="button secondary" href="#try" data-open-dial>在线试用</a>
+          <a class="button primary" href="#demo" id="watch"><span data-en="Watch demo">观看演示</span> <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="#try" data-open-dial data-en="Try it">在线试用</a>
         </div>
         <p class="requirements">Flutter 3.41+ <span aria-hidden="true">·</span> Dart 3.11+ <span aria-hidden="true">·</span> <a href="LICENSE.txt">MIT</a></p>
       </div>
       <figure id="demo" class="showcase">
         <div class="phone">
           <video id="demo-video" width="720" height="1024" muted loop playsinline preload="none"
-            poster="media/android-countdown.webp" aria-label="Android 真机录屏：拖动设置时长，启动、暂停和重置倒计时">
+            poster="media/android-countdown.webp" aria-label="拖动设置时长及倒计时演示"
+            data-en-aria-label="Demonstration of duration dragging and countdown controls">
             <source src="media/android-demo.mp4" type="video/mp4">
-            浏览器不支持播放，可查看<a href="media/android-countdown.webp">实机画面</a>。
+            <span data-en="Your browser cannot play this animation.">浏览器无法播放此演示。</span>
           </video>
         </div>
-        <figcaption class="video-caption">
-          <span><i aria-hidden="true"></i> Android 真机 · 云刻</span>
-          <div class="chapters" aria-label="录屏章节" role="group">
-            <button type="button" data-video-start="0" aria-pressed="true" hidden>拖动设置</button>
-            <button type="button" data-video-start="4.5" aria-pressed="false" hidden>开始与暂停</button>
-            <button type="button" id="toggle-preview" hidden>播放</button>
-          </div>
+        <figcaption class="media-caption" aria-label="演示控制" data-en-aria-label="Demo controls">
+          <button type="button" data-video-start="0" aria-pressed="true" data-en="Set duration" hidden>拖动设置</button>
+          <button type="button" data-video-start="4.5" aria-pressed="false" data-en="Start and pause" hidden>开始与暂停</button>
+          <button type="button" id="toggle-preview" data-en="Play / Pause" hidden>播放 / 暂停</button>
         </figcaption>
       </figure>
     </section>
 
     <section class="details wrap">
       <div class="section-heading">
-        <h2>设置时长与计时进度</h2>
-        <p>设置时显示刻度与把手，运行及暂停时保留剩余弧和中心读数。</p>
+        <h2 data-en="Set a duration or show progress">设置时长与计时进度</h2>
+        <p data-en="Ticks and handles appear while editing. The countdown shows a progress arc and the remaining time.">设置时显示刻度与把手，运行及暂停时保留剩余弧和中心读数。</p>
       </div>
       <div class="detail-grid">
         <article class="detail-card">
           <img src="media/android-focus.webp" width="1080" height="900" loading="lazy"
-            alt="云刻专注页设为 36 分钟，可调把手在圆周刻度上">
-          <div class="detail-copy"><h3>拖动设置时长</h3><p>一圈代表多少时间、按秒还是按分钟调节，都可以由应用设置。</p></div>
+            alt="36 分钟表盘，圆周上显示刻度与可调把手" data-en-alt="A 36-minute dial with ticks and a draggable handle">
+          <div class="detail-copy"><h3 data-en="Drag to set a duration">拖动设置时长</h3><p data-en="Choose how much time a turn represents and whether the dial steps in seconds or minutes.">一圈代表多少时间、按秒还是按分钟调节，都可以由应用设置。</p></div>
         </article>
         <article class="detail-card">
           <img src="media/android-paused.webp" width="1080" height="900" loading="lazy"
-            alt="云刻倒计时暂停后显示剩余 4 秒，编辑把手已收起">
-          <div class="detail-copy"><h3>查看剩余进度</h3><p>开始后编辑控件渐隐，暂停时进度保持在当前位置。</p></div>
+            alt="倒计时暂停后显示剩余 4 秒，编辑把手已收起" data-en-alt="A paused countdown with four seconds left and no editing handle">
+          <div class="detail-copy"><h3 data-en="See the time remaining">查看剩余进度</h3><p data-en="Editing controls fade away when the timer starts. Pausing keeps the progress arc in place.">开始后编辑控件渐隐，暂停时进度保持在当前位置。</p></div>
         </article>
       </div>
     </section>
 
     <section class="try-section wrap" id="try">
       <div>
-        <h2>在线试用</h2>
-        <p>拖动圆点调整时长，开始后可以暂停或重置。切换到「起止时段」时，可拖动两个把手或整段弧线。</p>
+        <h2 data-en="Try it">在线试用</h2>
+        <p data-en="Drag the handle, then start, pause, or reset the timer. In Time range mode, drag either handle or move the entire highlighted arc.">拖动圆点调整时长，开始后可以暂停或重置。切换到「起止时段」时，可拖动两个把手或整段弧线。</p>
         <p class="sr-only" id="demo-status" role="status"></p>
       </div>
       <div id="demo-stage" class="demo-stage">
-        <img src="media/range.webp" width="460" height="450" loading="lazy"
-          alt="Flutter 示例选择了 22:00 到次日 06:30 的时段">
-        <button type="button" id="try-demo" class="button primary" hidden>亲手拨一圈 <span aria-hidden="true">↗</span></button>
+        <img src="media/range.webp" data-en-src="media/range-en.webp" width="460" height="450" loading="lazy"
+          alt="表盘选择了 22:00 到次日 06:30 的时段" data-en-alt="A dial showing a range from 22:00 until 06:30 the next day">
+        <button type="button" id="try-demo" class="button primary" hidden><span data-en="Try the dial">亲手拨一圈</span> <span aria-hidden="true">↗</span></button>
         <noscript><p>试用表盘需要启用 JavaScript。</p></noscript>
       </div>
     </section>
 
     <section class="quickstart wrap" id="start">
       <div>
-        <p class="kicker">本地接入</p>
-        <h2>在 Flutter 中使用</h2>
-        <p>在应用的 <code>pubspec.yaml</code> 添加本地依赖，然后运行 <code>flutter pub get</code>。应用在回调里保存新值，再把它传给表盘。</p>
+        <p class="kicker" data-en="Local setup">本地接入</p>
+        <h2 data-en="Use it in Flutter">在 Flutter 中使用</h2>
+        <p><span data-en="Add the local dependency to">在应用的</span> <code>pubspec.yaml</code> <span data-en="and run">添加本地依赖，然后运行</span> <code>flutter pub get</code><span data-en=". Save new values in the app and pass them back to the dial.">。应用在回调里保存新值，再把它传给表盘。</span></p>
         <figure class="code">
           <figcaption id="dependency">pubspec.yaml</figcaption>
           <pre role="region" aria-labelledby="dependency" tabindex="0"><code>dependencies:
   time_dial_vivid:
     path: ../time_dial_vivid</code></pre>
         </figure>
-        <p><code>progress</code> 接收剩余比例，<code>CircularTimeDial.range</code> 用于循环时段。完整接入代码和参数可在仓库 README 中查看。</p>
+        <p><code>progress</code> <span data-en="takes the remaining fraction. Use">接收剩余比例，</span> <code>CircularTimeDial.range</code> <span data-en="for time ranges. See the repository README for more examples and options.">用于循环时段。完整接入代码和参数可在仓库 README 中查看。</span></p>
       </div>
       <figure class="code featured-code">
         <figcaption class="code-head">
-          <span id="duration-code">Dart · 设置时长</span>
-          <button type="button" data-copy="duration-example" hidden>复制代码</button>
+          <span id="duration-code" data-en="Dart · Set a duration">Dart · 设置时长</span>
+          <button type="button" data-copy="duration-example" data-en="Copy code" hidden>复制代码</button>
         </figcaption>
         <pre role="region" aria-labelledby="duration-code" tabindex="0"><code id="duration-example">import 'package:time_dial_vivid/time_dial_vivid.dart';
 
 CircularTimeDial(
   seconds: seconds,
   revolutionSeconds: Duration.secondsPerHour,
-  center: Text('${seconds ~/ 60} 分钟'),
+  center: Text('${seconds ~/ 60} <span data-en="min">分钟</span>'),
   onChanged: (next) {
     setState(() =&gt; seconds = next);
   },
@@ -120,7 +123,7 @@ CircularTimeDial(
     </section>
   </main>
   <footer class="wrap footer">
-    <a href="./" class="brand" lang="en"><span class="brand-mark" aria-hidden="true"></span>Time Dial <strong>Vivid</strong></a>
+    <a href="#top" class="brand" lang="en"><span class="brand-mark" aria-hidden="true"></span>Time Dial <strong>Vivid</strong></a>
     <div class="footer-links">
       <a href="https://github.com/iLucasLiu" data-github>GitHub <span aria-hidden="true">↗</span></a>
       <a href="LICENSE.txt">MIT License</a>

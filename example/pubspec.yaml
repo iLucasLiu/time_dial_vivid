@@ -10,6 +10,8 @@ dependencies:
     sdk: flutter
   # Flutter 的 Web 图标裁剪也会收集框架引用的 Cupertino 字形。
   cupertino_icons: ^1.0.8
+  # 仅用于网页示例接收宿主语言。
+  web: ^1.1.1
   time_dial_vivid:
     path: ..
 

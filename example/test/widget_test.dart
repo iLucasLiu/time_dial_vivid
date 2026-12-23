@@ -39,4 +39,20 @@ void main() {
     expect(dial.maxDiameter, lessThan(CircularTimeDial.defaultDiameter));
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('英文试用显示英文控件并使用苹果绿动作色', (tester) async {
+    await tester.pumpWidget(const TimeDialExampleApp(english: true));
+    expect(find.text('Start'), findsOneWidget);
+    await tester.tap(find.text('Time range'));
+    await tester.pumpAndSettle();
+
+    final dial = find.byType(CircularTimeDial);
+    final context = tester.element(dial);
+    expect(Theme.of(context).colorScheme.primary, const Color(0xFFB9EA00));
+    expect(
+      tester.widget<CircularTimeDial>(dial).startHandleLabel,
+      'Start time',
+    );
+    expect(find.text('08:30'), findsOneWidget);
+  });
 }

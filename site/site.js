@@ -9,19 +9,11 @@ function syncMotionPreference() {
   else recording.play().catch(() => {});
 }
 
-function syncPlaybackButton() {
-  togglePreview.textContent = recording.paused ? '播放' : '暂停';
-  togglePreview.setAttribute('aria-label', recording.paused ? '播放实机演示' : '暂停实机演示');
-}
-
 togglePreview.hidden = false;
 togglePreview.addEventListener('click', () => {
   if (recording.paused) recording.play().catch(() => {});
   else recording.pause();
 });
-recording.addEventListener('play', syncPlaybackButton);
-recording.addEventListener('pause', syncPlaybackButton);
-syncPlaybackButton();
 syncMotionPreference();
 reducedMotion.addEventListener('change', syncMotionPreference);
 
@@ -52,17 +44,32 @@ const demoStatus = document.querySelector('#demo-status');
 tryDemo.hidden = false;
 let dialFrame;
 
+function syncDialLanguage() {
+  if (!dialFrame) return;
+  dialFrame.title = translated('可拖动的圆形时间表盘', 'Interactive circular time dial');
+  dialFrame.contentWindow.postMessage(`time-dial-vivid:language:${document.documentElement.lang}`, location.origin);
+}
+
+// 示例准备好后再同步，覆盖 iframe 加载期间发生的语言切换。
+window.addEventListener('message', (event) => {
+  if (event.origin === location.origin && event.source === dialFrame?.contentWindow &&
+      event.data === 'time-dial-vivid:ready') {
+    syncDialLanguage();
+  }
+});
+
 // 将真实 Flutter 表盘放在原位置，保留页面与上下文。
 function openDial(event) {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   if (!dialFrame) {
     dialFrame = document.createElement('iframe');
-    dialFrame.title = '可拖动的 Flutter 圆形时间表盘';
-    dialFrame.src = 'demo/?embed=1';
-    demoStatus.textContent = '正在加载表盘。';
+    dialFrame.src = `demo/?embed=1&lang=${document.documentElement.lang}`;
+    dialFrame.title = translated('可拖动的圆形时间表盘', 'Interactive circular time dial');
+    demoStatus.textContent = translated('正在加载表盘。', 'Loading the dial.');
     dialFrame.addEventListener('load', () => {
-      demoStatus.textContent = '表盘已打开。';
+      demoStatus.textContent = translated('表盘已打开。', 'The dial is ready.');
+      syncDialLanguage();
     }, { once: true });
     stage.replaceChildren(dialFrame);
   }
@@ -81,7 +88,7 @@ for (const button of document.querySelectorAll('[data-copy]')) {
   button.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(code.textContent);
-      status.textContent = '已复制代码。';
+      status.textContent = translated('已复制代码。', 'Code copied.');
     } catch {
       // 本地 HTTP 或权限受限时保留手动复制入口。
       code.parentElement.focus();
@@ -90,7 +97,13 @@ for (const button of document.querySelectorAll('[data-copy]')) {
       range.selectNodeContents(code);
       selection.removeAllRanges();
       selection.addRange(range);
-      status.textContent = '已选中代码，可使用系统快捷键复制。';
+      status.textContent = translated('已选中代码，可使用系统快捷键复制。', 'Code selected. Use your keyboard shortcut to copy it.');
     }
   });
 }
+
+document.addEventListener('vividlanguagechange', () => {
+  demoStatus.textContent = '';
+  for (const status of document.querySelectorAll('.copy-status')) status.textContent = '';
+  syncDialLanguage();
+});

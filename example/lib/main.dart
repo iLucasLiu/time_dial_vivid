@@ -1,39 +1,84 @@
 import 'package:flutter/material.dart';
 import 'package:time_dial_vivid/time_dial_vivid.dart';
 
+import 'src/demo_language_stub.dart'
+    if (dart.library.js_interop) 'src/demo_language_web.dart';
+
 void main() => runApp(const TimeDialExampleApp());
 
 /// 示例与站点使用同一套真实 Flutter 表盘。
-class TimeDialExampleApp extends StatelessWidget {
-  const TimeDialExampleApp({super.key});
+class TimeDialExampleApp extends StatefulWidget {
+  const TimeDialExampleApp({super.key, this.english});
+
+  final bool? english;
+
+  @override
+  State<TimeDialExampleApp> createState() => _TimeDialExampleAppState();
+}
+
+class _TimeDialExampleAppState extends State<TimeDialExampleApp> {
+  late bool _english;
+  late final VoidCallback _stopListening;
+
+  @override
+  void initState() {
+    super.initState();
+    _english = widget.english ?? Uri.base.queryParameters['lang'] == 'en';
+    _stopListening = listenDemoLanguage(_english, (english) {
+      if (_english != english) setState(() => _english = english);
+    });
+  }
+
+  @override
+  void dispose() {
+    _stopListening();
+    super.dispose();
+  }
+
+  /// 用产品截图的动作色绘制圆弧与主按钮，深色主题采用对应的亮绿。
+  ThemeData _theme(Brightness brightness) {
+    final dark = brightness == Brightness.dark;
+    final green = dark ? const Color(0xFFCCFF33) : const Color(0xFFB9EA00);
+    final scheme =
+        ColorScheme.fromSeed(seedColor: green, brightness: brightness).copyWith(
+          primary: green,
+          onPrimary: const Color(0xFF182000),
+          secondaryContainer: green.withAlpha(dark ? 75 : 95),
+          onSecondaryContainer: dark
+              ? const Color(0xFFF0F6DF)
+              : const Color(0xFF182000),
+        );
+    return ThemeData(
+      fontFamily: 'TimeDialDemoSans',
+      colorScheme: scheme,
+      scaffoldBackgroundColor: dark
+          ? const Color(0xFF202519)
+          : const Color(0xFFF6F8F1),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(foregroundColor: scheme.onSurface),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     // 站点嵌入时已有页面标题，独立打开示例仍提供标题栏。
     final embedded = Uri.base.queryParameters['embed'] == '1';
     return MaterialApp(
-      title: '圆形时间表盘演示',
+      title: _english ? 'Circular Time Dial Demo' : '圆形时间表盘演示',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        fontFamily: 'TimeDialDemoSans',
-        colorSchemeSeed: const Color(0xFF087E6F),
-        scaffoldBackgroundColor: const Color(0xFFF6F8F1),
-      ),
-      darkTheme: ThemeData(
-        fontFamily: 'TimeDialDemoSans',
-        colorSchemeSeed: const Color(0xFF087E6F),
-        scaffoldBackgroundColor: const Color(0xFF142320),
-        brightness: Brightness.dark,
-      ),
-      home: _DialExample(embedded: embedded),
+      theme: _theme(Brightness.light),
+      darkTheme: _theme(Brightness.dark),
+      home: _DialExample(embedded: embedded, english: _english),
     );
   }
 }
 
 class _DialExample extends StatefulWidget {
-  const _DialExample({required this.embedded});
+  const _DialExample({required this.embedded, required this.english});
 
   final bool embedded;
+  final bool english;
 
   @override
   State<_DialExample> createState() => _DialExampleState();
@@ -41,6 +86,8 @@ class _DialExample extends StatefulWidget {
 
 class _DialExampleState extends State<_DialExample>
     with SingleTickerProviderStateMixin {
+  String _text(String zh, String en) => widget.english ? en : zh;
+
   static const _minute = Duration.secondsPerMinute;
   static const _hour = Duration.secondsPerHour;
   static const _day = Duration.secondsPerDay;
@@ -95,63 +142,63 @@ class _DialExampleState extends State<_DialExample>
     return '${pad(seconds ~/ _minute)}:${pad(seconds % _minute)}';
   }
 
-  Widget _buildDuration(BuildContext context, double maxDiameter) =>
-      ListenableBuilder(
-        listenable: _timer,
-        builder: (context, _) {
-          final remaining = (_seconds * _timer.value).ceil();
-          final time = _format(remaining);
-          return Column(
+  Widget _buildDuration(
+    BuildContext context,
+    double maxDiameter,
+  ) => ListenableBuilder(
+    listenable: _timer,
+    builder: (context, _) {
+      final remaining = (_seconds * _timer.value).ceil();
+      final time = _format(remaining);
+      return Column(
+        children: [
+          CircularTimeDial(
+            seconds: _seconds,
+            revolutionSeconds: _hour,
+            maxDiameter: maxDiameter,
+            center: Text(
+              time,
+              style: CircularTimeDial.timeTextStyle(context, time),
+            ),
+            marks: _durationMarks,
+            handleLabel: _text('时长', 'Duration'),
+            semanticValue: _format,
+            progress: _showProgress ? _timer.value : null,
+            onChanged: _showProgress
+                ? null
+                : (value) => setState(() => _seconds = value),
+          ),
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 12,
             children: [
-              CircularTimeDial(
-                seconds: _seconds,
-                revolutionSeconds: _hour,
-                maxDiameter: maxDiameter,
-                center: Text(
-                  time,
-                  style: CircularTimeDial.timeTextStyle(context, time),
+              FilledButton(
+                onPressed: _seconds == 0 ? null : () => setState(_toggleTimer),
+                child: Text(
+                  _timer.isAnimating
+                      ? _text('暂停', 'Pause')
+                      : switch (_timer.status) {
+                          AnimationStatus.dismissed => _text('重新开始', 'Restart'),
+                          AnimationStatus.reverse => _text('继续', 'Resume'),
+                          _ => _text('开始', 'Start'),
+                        },
                 ),
-                marks: _durationMarks,
-                handleLabel: '时长',
-                semanticValue: _format,
-                progress: _showProgress ? _timer.value : null,
-                onChanged: _showProgress
-                    ? null
-                    : (value) => setState(() => _seconds = value),
               ),
-              Wrap(
-                alignment: WrapAlignment.center,
-                spacing: 12,
-                children: [
-                  FilledButton(
-                    onPressed: _seconds == 0
-                        ? null
-                        : () => setState(_toggleTimer),
-                    child: Text(
-                      _timer.isAnimating
-                          ? '暂停'
-                          : switch (_timer.status) {
-                              AnimationStatus.dismissed => '重新开始',
-                              AnimationStatus.reverse => '继续',
-                              _ => '开始',
-                            },
-                    ),
-                  ),
-                  TextButton(
-                    onPressed: !_showProgress
-                        ? null
-                        : () => setState(() {
-                            _showProgress = false;
-                            _timer.value = 1;
-                          }),
-                    child: const Text('重置'),
-                  ),
-                ],
+              TextButton(
+                onPressed: !_showProgress
+                    ? null
+                    : () => setState(() {
+                        _showProgress = false;
+                        _timer.value = 1;
+                      }),
+                child: Text(_text('重置', 'Reset')),
               ),
             ],
-          );
-        },
+          ),
+        ],
       );
+    },
+  );
 
   Widget _buildRange(BuildContext context, double maxDiameter) {
     final time = _format(
@@ -170,8 +217,8 @@ class _DialExampleState extends State<_DialExample>
             _start = value.startSeconds;
             _end = value.endSeconds;
           }),
-          startHandleLabel: '开始时刻',
-          endHandleLabel: '结束时刻',
+          startHandleLabel: _text('开始时刻', 'Start time'),
+          endHandleLabel: _text('结束时刻', 'End time'),
           semanticValue: (value) => _format(value, hours: true),
           marks: _rangeMarks,
           center: Text(
@@ -186,7 +233,9 @@ class _DialExampleState extends State<_DialExample>
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: widget.embedded ? null : AppBar(title: const Text('圆形时间表盘演示')),
+    appBar: widget.embedded
+        ? null
+        : AppBar(title: Text(_text('圆形时间表盘演示', 'Circular Time Dial Demo'))),
     body: SafeArea(
       child: LayoutBuilder(
         builder: (context, constraints) {
@@ -201,9 +250,15 @@ class _DialExampleState extends State<_DialExample>
               child: Column(
                 children: [
                   SegmentedButton<bool>(
-                    segments: const [
-                      ButtonSegment(value: false, label: Text('时长')),
-                      ButtonSegment(value: true, label: Text('起止时段')),
+                    segments: [
+                      ButtonSegment(
+                        value: false,
+                        label: Text(_text('时长', 'Duration')),
+                      ),
+                      ButtonSegment(
+                        value: true,
+                        label: Text(_text('起止时段', 'Time range')),
+                      ),
                     ],
                     selected: {_rangeMode},
                     onSelectionChanged: (value) =>
