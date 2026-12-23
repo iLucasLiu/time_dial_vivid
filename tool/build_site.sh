@@ -18,9 +18,9 @@ fi
   --output "$dial_output/demo"
 
 # 保留刚构建的示例，清理已从主页源码移除的旧文件。
-rsync -a --delete --exclude '/demo/' --exclude '/media/' --exclude '/README.md' \
+rsync -a --delete --exclude '/demo/' --exclude '/README.md' \
   "$dial_root/site/" "$dial_output/"
 mkdir -p "$dial_output/media"
-rsync -a --delete --include '*/' --include '*.webp' --exclude '*' \
+rsync -a --delete --include '*/' --include 'android-*.webp' --include 'range.webp' --exclude '*' \
   "$dial_root/doc/screenshots/" "$dial_output/media/"
 printf '主页构建目录: %s\n' "$dial_output"

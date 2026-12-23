@@ -11,5 +11,5 @@
 
 - 独立 Flutter 包提供受控值、Material 主题默认样式、读屏调整与可替换触感。
 - 独立示例演示时长、进度和时段，并提供 Widget 测试。
-- 增加双语 README、开发文档、实际示例截图、静态展示页和 GitHub Pages 手动部署配置。
+- 增加双语 README、开发文档、Android 真机录屏与截图、静态展示页和 GitHub Pages 手动部署配置。
 - 本地脚本检查组件与示例，并按需产出 Web Release 站点。CI 支持官方 Flutter 3.41.0 和 stable。

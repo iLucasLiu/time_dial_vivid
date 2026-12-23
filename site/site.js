@@ -1,3 +1,27 @@
+const recording = document.querySelector('#demo-video');
+const chapters = [...document.querySelectorAll('[data-video-start]')];
+if (recording) {
+  document.querySelector('#watch').addEventListener('click', () => {
+    recording.play().catch(() => {});
+  });
+  for (const chapter of chapters) {
+    chapter.hidden = false;
+    chapter.addEventListener('click', () => {
+      recording.currentTime = Number(chapter.dataset.videoStart);
+      recording.play().catch(() => {});
+    });
+  }
+  // 播放与拖动进度条时同步章节高亮。
+  recording.addEventListener('timeupdate', () => {
+    for (const [index, chapter] of chapters.entries()) {
+      const next = chapters[index + 1];
+      const active = recording.currentTime >= Number(chapter.dataset.videoStart) &&
+        (!next || recording.currentTime < Number(next.dataset.videoStart));
+      chapter.setAttribute('aria-pressed', String(active));
+    }
+  });
+}
+
 const tryDemo = document.querySelector('#try-demo');
 if (tryDemo) {
   const stage = document.querySelector('#demo-stage');
@@ -29,9 +53,7 @@ if (tryDemo) {
     revealDemo();
   }
 
-  for (const link of [tryDemo, ...document.querySelectorAll('[data-try-demo]')]) {
-    link.addEventListener('click', openDemo);
-  }
+  tryDemo.addEventListener('click', openDemo);
 }
 
 for (const button of document.querySelectorAll('[data-copy]')) {

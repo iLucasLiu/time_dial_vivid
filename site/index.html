@@ -3,85 +3,109 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Time Dial Vivid 是 Flutter 圆形时间表盘组件。在线试用拖动计时、长按微调和跨午夜时段。">
-  <meta name="theme-color" content="#f6f7ef">
+  <meta name="description" content="Time Dial Vivid 是 Flutter 圆形时间表盘。观看 Android 真机拖动与计时，或在线试用时长和跨午夜时段。">
+  <meta name="theme-color" content="#f5f6ee">
   <title>Time Dial Vivid · Flutter 圆形时间表盘</title>
   <link rel="icon" href="data:,">
+  <link rel="preload" as="image" href="media/android-countdown.webp" fetchpriority="high">
   <link rel="stylesheet" href="styles.css">
   <script src="site.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#title">跳到主要内容</a>
   <header class="topbar wrap">
-    <a href="./" class="brand" lang="en">Time Dial <strong>Vivid</strong></a>
+    <a href="./" class="brand" lang="en"><span class="brand-mark" aria-hidden="true"></span>Time Dial <strong>Vivid</strong></a>
     <nav aria-label="页面导航">
-      <a href="#demo" data-try-demo>在线演示</a>
+      <a href="#demo">实机演示</a>
+      <a href="#try">在线试用</a>
       <a href="#start">快速接入</a>
-      <a href="guide.html">组件指南</a>
     </nav>
   </header>
   <main>
     <section class="hero wrap">
       <div class="hero-copy">
-        <p class="kicker">Flutter 圆形时间表盘</p>
-        <h1 id="title" tabindex="-1">拖动表盘<br>设定时间</h1>
-        <p class="intro">拖动把手设定时长，按住后微调。也可以用两个把手选出一段跨午夜的时间。</p>
+        <p class="kicker">Flutter 组件</p>
+        <h1 id="title" tabindex="-1">圆形时间<br><span>表盘</span></h1>
+        <p class="intro">沿圆周拖动设置时长，按住把手精细调节。从专注倒计时到跨午夜的起止时段，应用使用同一套表盘。</p>
         <div class="actions">
-          <a class="button primary" href="demo/?embed=1" id="try-demo">试用表盘 <span aria-hidden="true">↗</span></a>
-          <a class="button secondary" href="#start">查看接入</a>
+          <a class="button primary" href="#demo" id="watch">观看实机 <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="#try">在线试用</a>
         </div>
         <p class="requirements">Flutter 3.41+ <span aria-hidden="true">·</span> Dart 3.11+</p>
       </div>
-      <figure id="demo" class="demo">
-        <figcaption class="demo-head">
-          <strong>表盘演示</strong>
-          <a href="demo/">打开独立示例 <span aria-hidden="true">↗</span></a>
-        </figcaption>
-        <div class="demo-stage" id="demo-stage">
-          <img id="demo-poster" src="media/duration.webp" width="460" height="450"
-            fetchpriority="high" alt="Flutter 示例的 25 分钟表盘，带起止时段切换和计时按钮">
+      <figure id="demo" class="showcase">
+        <div class="phone">
+          <video id="demo-video" width="720" height="1024" controls muted playsinline preload="none"
+            poster="media/android-countdown.webp" aria-label="Android 真机录屏：拖动设置时长，启动、暂停和重置倒计时">
+            <source src="media/android-demo.mp4" type="video/mp4">
+            浏览器不支持视频播放，可<a href="media/android-demo.mp4">下载录屏</a>。
+          </video>
         </div>
-        <p class="demo-tip">拖动圆点后点「开始」，或切换到「起止时段」拖动两端和中间弧段。</p>
-        <p class="sr-only" id="demo-status" role="status"></p>
+        <figcaption class="video-caption">
+          <span><i aria-hidden="true"></i> Android 真机 · 云刻</span>
+          <div class="chapters" aria-label="录屏章节" role="group">
+            <button type="button" data-video-start="0" aria-pressed="true" hidden>拖动设置</button>
+            <button type="button" data-video-start="4.5" aria-pressed="false" hidden>开始与暂停</button>
+          </div>
+        </figcaption>
       </figure>
     </section>
 
-    <section class="use-cases wrap">
-      <h2>三种用法</h2>
-      <div class="split">
-        <div class="range-preview">
-          <img src="media/range.webp" width="460" height="450" loading="lazy"
-            alt="起点 22:00、终点 06:30 的双把手表盘，圆心显示时段长度 08:30">
-        </div>
-        <dl class="modes">
-          <div><dt>设置时长</dt><dd>单把手调整时长。可自定义每圈范围、刻度与步长。</dd></div>
-          <div><dt>显示剩余时间</dt><dd>应用传入剩余比例，表盘收起编辑把手，随计时更新圆弧。</dd></div>
-          <div><dt>选择起止时段</dt><dd>分别拖动两端，或拖动高亮弧段整体平移，保持时段长度。</dd></div>
-        </dl>
+    <section class="details wrap">
+      <div class="section-heading">
+        <h2>看清表盘的两种状态</h2>
+        <p>设置时显示刻度与把手，运行及暂停时保留剩余弧和中心读数。</p>
+      </div>
+      <div class="detail-grid">
+        <article class="detail-card">
+          <img src="media/android-focus.webp" width="1080" height="900" loading="lazy"
+            alt="云刻专注页设为 36 分钟，可调把手在圆周刻度上">
+          <div class="detail-copy"><h3>拖动设置时长</h3><p>一圈代表多少时间、按秒还是按分钟调节，都可以由应用设置。</p></div>
+        </article>
+        <article class="detail-card">
+          <img src="media/android-paused.webp" width="1080" height="900" loading="lazy"
+            alt="云刻倒计时暂停后显示剩余 4 秒，编辑把手已收起">
+          <div class="detail-copy"><h3>查看剩余进度</h3><p>开始后编辑控件渐隐，暂停时进度保持在当前位置。</p></div>
+        </article>
       </div>
     </section>
 
-    <section id="start" class="quickstart wrap">
+    <section class="try-section wrap" id="try">
       <div>
-        <p class="kicker">本地预览版</p>
-        <h2>接入 Flutter 项目</h2>
-        <p>在应用的 <code>pubspec.yaml</code> 配置相邻仓库路径，然后执行 <code>flutter pub get</code>。</p>
+        <h2>亲手拨一圈</h2>
+        <p>试试拖动把手、开始计时，或切换到「起止时段」。可分别调整两端，也可以拖动高亮弧段一起平移。</p>
+        <div class="actions">
+          <a class="button primary" href="demo/?embed=1" id="try-demo">加载表盘 <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="demo/">打开独立示例 <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="sr-only" id="demo-status" role="status"></p>
+      </div>
+      <div id="demo-stage" class="demo-stage">
+        <img src="media/range.webp" width="460" height="450" loading="lazy"
+          alt="Flutter 示例选择了 22:00 到次日 06:30 的时段">
+      </div>
+    </section>
+
+    <section class="quickstart wrap" id="start">
+      <div>
+        <p class="kicker">本地接入</p>
+        <h2>在 Flutter 中使用</h2>
+        <p>在应用的 <code>pubspec.yaml</code> 添加本地依赖，然后运行 <code>flutter pub get</code>。应用在回调里保存新值，再把它传给表盘。</p>
         <figure class="code">
           <figcaption id="dependency">pubspec.yaml</figcaption>
           <pre role="region" aria-labelledby="dependency" tabindex="0"><code>dependencies:
   time_dial_vivid:
     path: ../time_dial_vivid</code></pre>
         </figure>
-        <a class="text-link" href="guide.html">查看时段、进度与触感配置 <span aria-hidden="true">↗</span></a>
+        <p><code>progress</code> 接收剩余比例，<code>CircularTimeDial.range</code> 用于循环时段。完整接入代码和参数可在仓库 README 中查看。</p>
       </div>
       <figure class="code featured-code">
         <figcaption class="code-head">
-          <span id="duration-code">Dart · 时长表盘</span>
+          <span id="duration-code">Dart · 设置时长</span>
           <button type="button" data-copy="duration-example" hidden>复制代码</button>
         </figcaption>
         <pre role="region" aria-labelledby="duration-code" tabindex="0"><code id="duration-example">import 'package:time_dial_vivid/time_dial_vivid.dart';
 
-// 在 StatefulWidget 的 build 方法中使用。
 CircularTimeDial(
   seconds: seconds,
   revolutionSeconds: Duration.secondsPerHour,
@@ -95,8 +119,8 @@ CircularTimeDial(
     </section>
   </main>
   <footer class="wrap footer">
-    <a href="./" class="brand" lang="en">Time Dial <strong>Vivid</strong></a>
-    <a href="guide.html">组件指南</a>
+    <a href="./" class="brand" lang="en"><span class="brand-mark" aria-hidden="true"></span>Time Dial <strong>Vivid</strong></a>
+    <a href="media/android-demo.mp4" download>下载真机录屏 <span aria-hidden="true">↗</span></a>
   </footer>
 </body>
 </html>
