@@ -38,48 +38,24 @@ recording.addEventListener('timeupdate', () => {
   }
 });
 
-const tryDemo = document.querySelector('#try-demo');
-const stage = document.querySelector('#demo-stage');
-const demoStatus = document.querySelector('#demo-status');
-tryDemo.hidden = false;
-let dialFrame;
+const dialFrame = document.querySelector('#dial-demo');
 
 function syncDialLanguage() {
-  if (!dialFrame) return;
   dialFrame.title = translated('可拖动的圆形时间表盘', 'Interactive circular time dial');
-  dialFrame.contentWindow.postMessage(`time-dial-vivid:language:${document.documentElement.lang}`, location.origin);
+  dialFrame.contentWindow?.postMessage(
+    `time-dial-vivid:language:${document.documentElement.lang}`, location.origin,
+  );
 }
 
-// 示例准备好后再同步，覆盖 iframe 加载期间发生的语言切换。
+// 示例就绪后再次同步，支持 iframe 懒加载和页面切换语言。
 window.addEventListener('message', (event) => {
-  if (event.origin === location.origin && event.source === dialFrame?.contentWindow &&
+  if (event.origin === location.origin && event.source === dialFrame.contentWindow &&
       event.data === 'time-dial-vivid:ready') {
     syncDialLanguage();
   }
 });
-
-// 将真实 Flutter 表盘放在原位置，保留页面与上下文。
-function openDial(event) {
-  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  if (!dialFrame) {
-    dialFrame = document.createElement('iframe');
-    dialFrame.src = `demo/?embed=1&lang=${document.documentElement.lang}`;
-    dialFrame.title = translated('可拖动的圆形时间表盘', 'Interactive circular time dial');
-    demoStatus.textContent = translated('正在加载表盘。', 'Loading the dial.');
-    dialFrame.addEventListener('load', () => {
-      demoStatus.textContent = translated('表盘已打开。', 'The dial is ready.');
-      syncDialLanguage();
-    }, { once: true });
-    stage.replaceChildren(dialFrame);
-  }
-  dialFrame.scrollIntoView({ block: 'center' });
-  dialFrame.focus({ preventScroll: true });
-}
-
-for (const button of [tryDemo, ...document.querySelectorAll('[data-open-dial]')]) {
-  button.addEventListener('click', openDial);
-}
+dialFrame.addEventListener('load', syncDialLanguage);
+syncDialLanguage();
 
 for (const button of document.querySelectorAll('[data-copy]')) {
   const code = document.getElementById(button.dataset.copy);
@@ -103,7 +79,6 @@ for (const button of document.querySelectorAll('[data-copy]')) {
 }
 
 document.addEventListener('vividlanguagechange', () => {
-  demoStatus.textContent = '';
   for (const status of document.querySelectorAll('.copy-status')) status.textContent = '';
   syncDialLanguage();
 });

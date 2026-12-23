@@ -73,13 +73,9 @@ h3 { margin-bottom: .4rem; line-height: 1.45; font-size: 1.17rem; font-weight: 5
 .detail-copy p { margin-bottom: 0; color: var(--muted); font-size: .88rem; }
 .try-section, .quickstart { align-items: center; }
 .try-section p, .quickstart p { color: var(--muted); max-width: 28rem; }
-.demo-stage { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); height: clamp(24rem, 44vw, 28rem); min-width: 0; border: 1px solid var(--line); border-radius: 1.15rem; background: #f6f8f1; overflow: clip; }
-.demo-stage > * { grid-area: 1 / 1; }
-.demo-stage > img, .demo-stage > iframe { width: 100%; height: 100%; border: 0; }
-.demo-stage img { object-fit: contain; }
+.demo-stage { height: clamp(24rem, 44vw, 28rem); min-width: 0; border: 1px solid var(--line); border-radius: 1.15rem; background: #f6f8f1; overflow: clip; }
+.demo-stage iframe { display: block; width: 100%; height: 100%; border: 0; }
 .demo-stage iframe:focus-visible { outline-offset: -4px; }
-.demo-stage > button, .demo-stage > noscript { align-self: end; justify-self: center; margin: 0 .5rem 1rem; }
-.demo-stage > button { z-index: 1; cursor: pointer; box-shadow: 0 3px 16px #30461824; }
 
 .code { min-width: 0; margin: 0 0 .85rem; border: 1px solid var(--line); border-radius: .85rem; background: var(--paper); }
 .code figcaption { padding: .62rem 1rem; font-size: .87rem; font-weight: 520; }

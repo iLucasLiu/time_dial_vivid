@@ -21,7 +21,7 @@ fi
 rsync -a --delete --exclude '/demo/' --exclude '/README.md' \
   "$dial_root/site/" "$dial_output/"
 mkdir -p "$dial_output/media"
-rsync -a --delete --include '*/' --include 'android-*.webp' --include 'range*.webp' --exclude '*' \
+rsync -a --delete --include '*/' --include 'android-*.webp' --exclude '*' \
   "$dial_root/doc/screenshots/" "$dial_output/media/"
 cp "$dial_root/LICENSE" "$dial_output/LICENSE.txt"
 
