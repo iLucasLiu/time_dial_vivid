@@ -475,6 +475,8 @@ class _CircularTimeDialState extends State<CircularTimeDial>
     }
     final snapped =
         (drag.raw / widget.stepSeconds).round() * widget.stepSeconds;
+    // 数字与触感按刻度更新，弧带和把手保留指针的连续位置。
+    if (!_isRange) setState(() {});
     _updateDrag(drag, snapped);
   }
 
@@ -549,7 +551,7 @@ class _CircularTimeDialState extends State<CircularTimeDial>
     final drag = _drag;
     if (drag == null || drag.pointer != event.pointer) return;
     _clearDrag();
-    if (drag.fine) setState(() {});
+    if (drag.fine || drag.moved) setState(() {});
     if (!cancelled) return;
     final range = drag.range;
     if (range != null && range.selected != range.initial) {
@@ -632,8 +634,34 @@ class _CircularTimeDialState extends State<CircularTimeDial>
               ? Duration.zero
               : const Duration(milliseconds: 240),
           curve: Curves.easeInOut,
-          builder: (context, editOpacity, center) =>
-              _dial(context, diameter, editOpacity, center!),
+          builder: (context, editOpacity, center) {
+            // 区间双把手沿用原来的跨午夜约束。单把手在选值时从当前画面平滑过渡。
+            if (_isRange) {
+              return _dial(context, diameter, editOpacity, center!, 0);
+            }
+            final limit = widget.revolutionSeconds;
+            final dragging = _drag?.moved == true;
+            final turn =
+                (dragging ? _drag!.raw : widget.seconds).clamp(0, limit) /
+                limit;
+            return TweenAnimationBuilder<double>(
+              tween: Tween(end: turn),
+              duration:
+                  dragging ||
+                      widget.progress != null ||
+                      MediaQuery.disableAnimationsOf(context)
+                  ? Duration.zero
+                  : const Duration(milliseconds: 280),
+              curve: Curves.easeOutCubic,
+              builder: (context, position, _) => _dial(
+                context,
+                diameter,
+                editOpacity,
+                center!,
+                dragging ? turn : position,
+              ),
+            );
+          },
           child: SizedBox(
             width: diameter * CircularTimeDial.centerWidthRatio,
             height: diameter * .40,
@@ -649,6 +677,7 @@ class _CircularTimeDialState extends State<CircularTimeDial>
     double diameter,
     double editOpacity,
     Widget centerContent,
+    double turn,
   ) {
     final colors = Theme.of(context).colorScheme;
     final style = widget.style;
@@ -672,7 +701,7 @@ class _CircularTimeDialState extends State<CircularTimeDial>
     final radius = diameter * _trackRadiusRatio;
     final limit = widget.revolutionSeconds;
     final start = (widget.startSeconds ?? 0) / limit;
-    final end = widget.seconds.clamp(0, limit) / limit;
+    final end = _isRange ? widget.seconds.clamp(0, limit) / limit : turn;
     final length = widget.fullRange
         ? 1.0
         : (_isRange ? (end - start) % 1 : end);

@@ -16,10 +16,13 @@ Add the preview release to your app's `pubspec.yaml` and run `flutter pub get`:
 
 ```yaml
 dependencies:
-  time_dial_vivid: ^0.1.0-dev.2
+  time_dial_vivid:
+    git:
+      url: https://github.com/iLucasLiu/time_dial_vivid.git
+      ref: v0.1.0-dev.3
 ```
 
-For local development, use `path: ../time_dial_vivid` in place of the hosted version.
+For local development, use `path: ../time_dial_vivid` in place of the Git dependency.
 
 ### Edit a duration
 

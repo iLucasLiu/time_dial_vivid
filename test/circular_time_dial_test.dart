@@ -25,6 +25,46 @@ Finder _handleCap(IconData icon) => find.ancestor(
 );
 
 void main() {
+  testWidgets('手柄跟随未取整的角度，松手吸附，预设切换平滑过渡', (tester) async {
+    var seconds = 15;
+    late StateSetter refresh;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Center(
+          child: StatefulBuilder(
+            builder: (context, update) {
+              refresh = update;
+              return CircularTimeDial(
+                center: Text('$seconds'),
+                seconds: seconds,
+                revolutionSeconds: 60,
+                onChanged: (value) => update(() => seconds = value),
+              );
+            },
+          ),
+        ),
+      ),
+    );
+    final handle = _handleCap(Icons.circle_rounded);
+    final gesture = await tester.startGesture(_point(tester, 90));
+    await gesture.moveTo(_point(tester, 98));
+    await tester.pump();
+    expect(seconds, 16);
+    expect(tester.getCenter(handle), _point(tester, 98));
+    await gesture.up();
+    await tester.pumpAndSettle();
+    expect(tester.getCenter(handle), _point(tester, 96));
+    refresh(() => seconds = 45);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    final center = tester.getCenter(find.byType(CircularTimeDial));
+    final position = tester.getCenter(handle) - center;
+    expect(position.dy, greaterThan(0));
+    expect(position.dx, lessThan(0));
+    await tester.pumpAndSettle();
+    expect(tester.getCenter(handle), _point(tester, 270));
+  });
+
   testWidgets('满圈在卡点停住，反拖减小时长，跨过卡点归零', (tester) async {
     var seconds = 50;
     await tester.pumpWidget(
